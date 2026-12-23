@@ -284,6 +284,7 @@
             document.getElementById('result-modal').style.display = 'flex';
         }
         function closeModal() { document.body.classList.remove('no-scroll'); document.getElementById('result-modal').style.display = 'none'; }
+        function saveAuth() { const t = document.getElementById('input-token').value.trim(); const d = document.getElementById('input-dbid').value.trim(); if (t && d) { localStorage.setItem('notion_token', t); localStorage.setItem('notion_dbid', d); location.reload(); } }
         function resetAuth() {
           if (!confirm('要清除已存的 Notion Token 與 Database ID 嗎？')) return;
           localStorage.removeItem('notion_token');
